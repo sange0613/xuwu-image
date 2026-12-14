@@ -106,7 +106,8 @@ function openTool(id){
   tab.setAttribute('aria-pressed',String(selected));
   $(tab.dataset.tool).hidden=!selected;
  }
- $('scope-tools').hidden=id==='colors';
+ $('scope-tools').hidden=id==='colors'||id==='frequent';
+ if(id==='frequent')showFrequent();
 }
 document.querySelectorAll('[data-tool]').forEach(tab=>tab.onclick=()=>openTool(tab.dataset.tool));
 for(const label of document.querySelectorAll('.canvas-upload-row .upload')){
@@ -183,7 +184,7 @@ function sync(){
  $('zoom').value=Math.round(state.zoom*100);$('zoom-value').value=Math.round(state.zoom*100)+'%';$('pan').value=state.pan;$('pan-value').value=state.pan+'%';
  $('free-design').value=state.freeDesign??'custom';$('free-shuffle-design').checked=Boolean(state.freeShuffleDesign);$('free-route').value=state.freeRoute??'auto';$('free-overlay').checked=Boolean(state.freeOverlay);$('free-paragraphs').value=state.freeParagraphs??'';$('free-freedom').value=state.freeFreedom??65;$('free-freedom-value').value=state.freeFreedom??65;$('free-rules').checked=state.freeRules!==false;$('free-photo').checked=Boolean(state.freePhoto);updateActiveStyle();paint();updatePaletteName();
 }
-function updateActiveStyle(){document.querySelectorAll('#layout-list [data-mode]').forEach(b=>{const chosen=Number(b.dataset.mode)===state.layout;b.classList.toggle('selected',chosen);b.setAttribute('aria-pressed',String(chosen));});}
+function updateActiveStyle(){document.querySelectorAll('#layout-list [data-mode], #frequent-list [data-mode]').forEach(b=>{const chosen=Number(b.dataset.mode)===state.layout;b.classList.toggle('selected',chosen);b.setAttribute('aria-pressed',String(chosen));});}
 let historySaveTimer,historyStorageWarning=false;
 function persistHistory(){clearTimeout(historySaveTimer);historySaveTimer=setTimeout(()=>{writeHistory(packHistory(history,active)).catch(()=>{if(!historyStorageWarning){historyStorageWarning=true;toast('浏览器存储已满，当前记录仍可回看；刷新后可能无法保留');}});},100);}
 window.addEventListener('pagehide',()=>{clearTimeout(historySaveTimer);if(history.length)writeHistory(packHistory(history,active)).catch(()=>{});});
@@ -412,7 +413,35 @@ const thumbnailObserver=typeof IntersectionObserver==='function'?new Intersectio
 $('clear-filter').onclick=()=>{
  $('style-group').value='全部样式';$('style-source').value='全部';$('style-search').value='';showStyles();
 };
+function showFrequent(){
+ const entries=catalog.map((p,index)=>({...p,index})).filter(p=>p.group==='常用封面模板').reverse();
+ const root=$('frequent-list');
+ root.replaceChildren();
+ $('frequent-count').textContent=entries.length+' 款';
+ if(!entries.length)return;
+ $('frequent-tip').textContent='选择版式，上传照片，修改文字后导出。';
+ for(const preset of entries){
+  const button=document.createElement('button');
+  button.className='template-card';
+  button.dataset.mode=preset.index;
+  button.disabled=!studioReady;
+  const copy=document.createElement('span'),name=document.createElement('strong'),detail=document.createElement('small');
+  copy.className='template-copy';
+  name.textContent=preset.name;
+  detail.textContent=preset.ratio+' · '+preset.photoCount+' 个图片窗口';
+  copy.append(name,detail);
+  button.append(referenceCanvas(preset),copy);
+  button.onclick=()=>{
+   selectMode(preset.index,{resetPalette:true,preserveCopy:copyEdited});
+   updateActiveStyle();
+   if(window.matchMedia('(max-width:850px)').matches)$('preview').scrollIntoView({block:'center'});
+  };
+  root.append(button);
+ }
+ updateActiveStyle();
+}
 function showStyles(){
+ if(!$('frequent').hidden)showFrequent();
  thumbnailObserver?.disconnect();
  const entries=filtered(),root=$('layout-list');root.replaceChildren();
  for(const p of entries){

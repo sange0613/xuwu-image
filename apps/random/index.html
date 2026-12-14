@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>封面工作室</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./src-eb50589ca963/style.css?v=reference-overlay-2"><link rel="stylesheet" href="../../theme.css"><script src="../../export.js"></script></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>封面工作室</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./src-ea55249b127c/style.css?v=reference-overlay-2"><link rel="stylesheet" href="../../theme.css"><script src="../../export.js"></script></head>
 <body>
 <script>try{if(localStorage.getItem('cover-studio:theme')==='dark')document.documentElement.dataset.theme='dark';}catch{}</script>
 <header class="topbar">
@@ -56,7 +56,7 @@
  </section>
  <aside class="inspector rail" aria-label="样式选择面板">
   <div class="panel-heading"><h2>排版与配色</h2></div>
-  <div class="tool-tabs"><button data-tool="draw" aria-pressed="true">生成</button><button data-tool="library" aria-pressed="false">模板</button><button data-tool="colors" aria-pressed="false">配色</button></div>
+  <div class="tool-tabs"><button data-tool="draw" aria-pressed="true">生成</button><button data-tool="frequent" aria-pressed="false" title="常用封面模板">常用</button><button data-tool="library" aria-pressed="false">模板</button><button data-tool="colors" aria-pressed="false">配色</button></div>
   <div id="scope-tools"><div class="field-top"><label for="style-group">构图分类</label><button class="text-button" id="clear-filter" hidden>清除筛选</button></div><select id="style-group" aria-label="构图分类"></select></div>
   <div id="draw">
   <section class="generation-panel" aria-label="快速生成">
@@ -71,6 +71,11 @@
   </section>
    <div id="generative-actions" hidden><button id="regenerate">重新构图 ↗</button></div>  <section id="generative-controls" hidden><details class="settings"><summary>构图参数</summary><div id="fold-proportions" hidden><label for="fold-x">左右分割</label><select id="fold-x"><option value="0">自动随机</option><option value="30">30 / 70</option><option value="40">40 / 60</option><option value="50">50 / 50</option><option value="60">60 / 40</option><option value="70">70 / 30</option></select><label for="fold-y">上下分割</label><select id="fold-y"><option value="0">自动随机</option><option value="30">30 / 70</option><option value="40">40 / 60</option><option value="50">50 / 50</option><option value="60">60 / 40</option><option value="70">70 / 30</option></select></div><label for="free-design">字体与配色组合</label><select id="free-design"></select><label class="random-option"><input id="free-shuffle-design" type="checkbox"> 重新构图时也换字体配色</label><label for="free-route">构图路线</label><select id="free-route"></select><div class="range-label"><label for="free-freedom">变化幅度</label><output id="free-freedom-value">65</output></div><input type="range" id="free-freedom" min="0" max="100" value="65"><label class="random-option"><input id="free-rules" type="checkbox" checked> 分段细线</label><label class="random-option"><input id="free-photo" type="checkbox"> 加入照片窗口</label><label class="random-option"><input id="free-overlay" type="checkbox"> 允许双色文字叠印</label><p id="free-structure" class="field-hint"></p></details></section>
   </div>
+  <section id="frequent" aria-label="常用封面模板" hidden>
+   <div class="field-top"><h3>常用封面模板</h3><span id="frequent-count"></span></div>
+   <p id="frequent-tip">还没有常用模板。根据参考图制作的版式会收录在这里。</p>
+   <div id="frequent-list" class="modes"></div>
+  </section>
   <div id="library" hidden>
    <details class="catalog-filter"><summary>我的模板 <span id="saved-template-count"></span></summary><div id="saved-templates"></div></details>
    <div class="case-picks" aria-label="案例封面推荐">
@@ -117,5 +122,5 @@
 <dialog id="style-gallery"><div class="gallery-top"><div><h2>样式总览</h2><p>选择模板，修改文字并上传背景即可生成封面。</p></div><button id="close-gallery" aria-label="关闭样式总览">关闭</button></div><div id="gallery-grid"></div></dialog>
 <dialog id="reference-dialog"><div class="gallery-top"><div><h2>参考原图与当前封面</h2><p id="reference-caption"></p></div><button id="close-reference" aria-label="关闭原图对照">关闭</button></div><div class="comparison"><div id="reference-frames"></div><div id="reference-rebuild" class="current-result"><span>模板默认排版</span><div id="reference-baseline"></div><label id="reference-opacity-control" for="reference-opacity">叠加原图 <output id="reference-opacity-value">0%</output></label><input id="reference-opacity" type="range" min="0" max="100" value="0" aria-label="原图叠加透明度"></div><div class="current-result"><span>当前封面</span><canvas id="comparison-canvas"></canvas></div></div></dialog>
 <dialog id="cover-dialog"><div class="cover-dialog-top"><h2 id="large-cover-title">封面大图</h2><button id="close-cover" aria-label="关闭封面大图">关闭</button></div><div class="cover-large-stage"><canvas id="large-cover"></canvas></div></dialog>
-<script type="module" src="./src-eb50589ca963/app.js?v=template-visibility-3"></script>
+<script type="module" src="./src-ea55249b127c/app.js?v=template-visibility-3"></script>
 </body></html>
