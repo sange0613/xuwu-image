@@ -4,7 +4,6 @@ const icons=[
 'M12 2C9 7 5 10 5 14a7 7 0 0 0 14 0c0-4-4-7-7-12ZM9 14q0 3 3 3',
 'M5 2h9l5 5v15H5zM14 2v6h5M8 13h8M8 17h5',
 'M4 7V4h16v3M12 4v16m-4 0h8',
-'M4 3h16v18H4zM8 7h8M8 11h4M4 18l5-4 3 2 4-4 4 4',
 'M3 6h3q3 0 6 6t6 6h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3',
 'M3 3h18v18H3zM3 13h9m0 8V9m0 4h4M8 3v5']
 function icon(d){return '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>'}
