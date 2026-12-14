@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>戌無 · 图像编辑</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;background:#f5f6f8;font:14px system-ui;color:#20242b}
+header,nav,b{display:flex;align-items:center}
+header{padding:0 16px;gap:18px;background:white;border-bottom:1px solid #dedfe3;height:50px;flex:none}
+b{gap:8px;white-space:nowrap;font-size:16px;letter-spacing:2px}
+nav{overflow:auto;gap:3px;scrollbar-width:none;flex:1}
+button{font:inherit;font-weight:500;border:none;color:#515661;background:none;cursor:pointer;white-space:nowrap;padding:8px 13px;border-radius:9px}
+button:hover{background:#f2f4f7}
+button[aria-pressed=true]{background:#eaf2ff;color:#095ecb;font-weight:650}
+main{position:relative;flex:1}
+iframe{position:absolute;width:100%;height:100%;border:0;background:white}
+.off{visibility:hidden;pointer-events:none}
+#expand{display:flex;padding:7px}
+body.focus header{height:0;border:none}
+body.focus nav,body.focus b{display:none}
+body.focus #expand{position:fixed;bottom:12px;right:12px;background:white;box-shadow:0 1px 7px #0002;z-index:1}
+@media(max-width:960px){header{padding:0 6px;gap:6px}button{padding:8px 10px}b{font-size:0;gap:0}}
+</style>
+<header><b><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#1969df"/><path d="M6 6h14v14H6zM6 17l5-5 4 4 5-5" stroke="white" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15.5" cy="9.5" r="1.4" fill="white"/></svg>戌無</b>
+<nav aria-label="图像工具"></nav>
+<button id="expand" title="隐藏导航" aria-label="隐藏导航"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7V2h5m4 0h5v5m0 4v5h-5m-4 0H2v-5"/></svg></button></header>
+<main></main>
+<script src="./menu.js"></script>
+<script>
+const nav=document.querySelector('nav'),main=document.querySelector('main')
+function select(id,name,btn){
+ let frame=document.getElementById(id)
+ if(!frame){
+ frame=document.createElement('iframe')
+ frame.id=id;frame.title=name;frame.src='./apps/'+id+'/index.html'
+ frame.allow='clipboard-read; clipboard-write; fullscreen'
+ main.append(frame)
+ }
+ for(const f of main.children){f.classList.toggle('off',f!==frame);f.inert=f!==frame}
+ for(const b of nav.children)b.setAttribute('aria-pressed',b===btn)
+ btn.scrollIntoView({inline:'nearest',block:'nearest'})
+ document.title=name+' · 戌無'
+ try{localStorage.setItem('xuwu.last',id)}catch{}
+}
+let last
+try{last=localStorage.getItem('xuwu.last')}catch{}
+for(const [id,name] of tools){
+ const b=document.createElement('button')
+ b.textContent=name;b.onclick=()=>select(id,name,b);nav.append(b)
+}
+nav.children[Math.max(0,tools.findIndex(([id])=>id===last))].click()
+expand.onclick=()=>{
+ const hide=document.body.classList.toggle('focus')
+ expand.title=hide?'显示导航':'隐藏导航'
+ expand.setAttribute('aria-label',expand.title)
+ if(!hide)nav.querySelector('[aria-pressed=true]').scrollIntoView({inline:'nearest'})
+}
+</script></html>
