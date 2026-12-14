@@ -22,12 +22,14 @@ body.focus header{height:0;border:none}
 body.focus nav,body.focus b{display:none}
 body.focus #expand{position:fixed;bottom:12px;right:12px;background:white;box-shadow:0 1px 7px #0002;z-index:1}
 @media(max-width:960px){header{padding:0 6px;gap:6px}button{padding:8px 10px}b{font-size:0;gap:0}}
-</style>
+</style><link rel="stylesheet" href="./nav.css">
 <header><b><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="7" fill="#1969df"/><path d="M6 6h14v14H6zM6 17l5-5 4 4 5-5" stroke="white" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15.5" cy="9.5" r="1.4" fill="white"/></svg>戌無</b>
 <nav aria-label="图像工具"></nav>
-<button id="expand" title="隐藏导航" aria-label="隐藏导航"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7V2h5m4 0h5v5m0 4v5h-5m-4 0H2v-5"/></svg></button></header>
+<button id="recent" aria-label="下载记录" title="下载记录"><span>下载记录</span></button><button id="expand" title="隐藏导航" aria-label="隐藏导航"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7V2h5m4 0h5v5m0 4v5h-5m-4 0H2v-5"/></svg></button></header>
 <main></main>
-<script src="./menu.js"></script>
+<dialog aria-label="下载记录"><div><strong>下载记录</strong><button id="clear">清空记录</button><button id="close" aria-label="关闭">✕</button></div><p>仅保留本页最近 8 个文件，合计最多 128 MB。刷新后清空。</p><output></output><p>实际保存状态请查看浏览器下载列表。直接保存到文件夹的文件不在此列。</p></dialog>
+<button id="toast" aria-live="polite"></button>
+<script src="./menu.js"></script><script src="./recent.js"></script>
 <script>
 const nav=document.querySelector('nav'),main=document.querySelector('main')
 function select(id,name,btn){
@@ -48,7 +50,7 @@ let last
 try{last=localStorage.getItem('xuwu.last')}catch{}
 for(const [id,name] of tools){
  const b=document.createElement('button')
- b.textContent=name;b.onclick=()=>select(id,name,b);nav.append(b)
+ b.innerHTML=icon(icons[nav.children.length]);b.append(name);b.onclick=()=>select(id,name,b);nav.append(b)
 }
 nav.children[Math.max(0,tools.findIndex(([id])=>id===last))].click()
 expand.onclick=()=>{

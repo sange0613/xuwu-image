@@ -1,0 +1,27 @@
+header{height:54px;gap:14px;padding:0 18px;box-shadow:0 1px 4px #142a4706;z-index:2}
+nav{gap:4px}
+nav button,#recent{display:flex;align-items:center;gap:6px;font-size:13px;height:34px;padding:0 11px;color:#465268;font-weight:550}
+nav button svg,#recent svg{flex:none}
+nav button[aria-pressed=true]{background:#e9f2ff;color:#095cc7}
+nav button:hover,#recent:hover{background:#eff3f9}
+#recent{border:1px solid #dfe5ed;position:relative}
+#recent[data-full]::after{content:"";width:7px;height:7px;background:#1266dc;border:2px solid white;border-radius:50%;position:absolute;right:-3px;top:-3px}
+dialog{border:1px solid #dfe5ed;border-radius:18px;color:#152133;width:min(440px,94vw);padding:20px;box-shadow:0 16px 64px #142a4730}
+dialog::backdrop{background:#142a4738}
+dialog div{display:flex;align-items:center;gap:10px}
+dialog strong{font-size:18px;margin-right:auto}
+dialog p,dialog small{color:#68748a;font-size:12px}
+dialog article{display:flex;align-items:center;gap:8px;padding:13px 0;border-top:1px solid #e8edf3}
+article section{min-width:0;flex:1}
+article span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+article a{color:#095cc7;text-decoration:none;font-weight:600;background:#edf5ff;border-radius:8px;padding:8px 11px}
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);max-width:90vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#182637;color:#fff;box-shadow:0 4px 20px #142a4730;z-index:5}
+#toast:empty,.focus #recent{display:none}
+@media(max-width:1200px){nav button{padding:0 8px}header{gap:8px;padding:0 10px}#recent span{display:none}}
+@media(max-width:1040px){nav button svg{display:none}}
+@media(max-width:760px){header{height:86px;display:grid;grid-template-columns:1fr auto auto;grid-template-rows:42px 40px;gap:0 8px}header b{font-size:15px;gap:7px}nav{grid-row:2;grid-column:1/-1}#recent span{display:block}nav button{padding:0 11px}.focus header{display:block}}
+@media(max-width:600px){
+ header{height:114px;grid-template-rows:42px 68px}
+ nav{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+ nav button{justify-content:center;padding:0;height:31px;font-size:13px}
+}

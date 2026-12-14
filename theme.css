@@ -1,0 +1,36 @@
+:root{--xw:#1266dc;--coral:var(--xw)!important;--coral-dark:#0953bb!important}
+:where(button,select,input,textarea){font-family:inherit}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #3484f6!important;outline-offset:2px}
+button:disabled{cursor:not-allowed}
+html:not([data-theme=dark]) header:is(.topbar,.toolbar,.app-header){background:#fff;border-bottom:1px solid #e1e6ee;box-shadow:none}
+:is(.header-export,.primary-button,.header-preview-button,.export-button,header .primary,#export,button.export.primary,.web-app .primary-button,button.primary.preview-button){
+ background:var(--xw)!important;border-color:transparent!important;color:white!important;
+ border-radius:9px!important;box-shadow:none!important;font-weight:600!important;letter-spacing:0!important
+}
+:is(.header-export,.primary-button,.header-preview-button,.export-button,header .primary,#export,button.export.primary):not(:disabled):hover{filter:brightness(.91)}
+:is(.header-export,.primary-button,.header-preview-button,.export-button,header .primary,#export,button.export.primary):disabled{opacity:.48!important}
+.web-app .control-scroll{scrollbar-width:thin;padding-bottom:20px}
+.web-app .queue-panel,.web-app .control-panel{border-radius:16px;box-shadow:0 2px 10px #263d5710}
+.web-app .actions{border-top:1px solid #e3e7ec;padding-top:12px}
+.web-app .actions button{min-height:40px;height:44px}
+html:not([data-theme=dark]) .layout-switch button.active, .empty-icon{background:#edf5ff}
+html:not([data-theme=dark]) :is(.topbar-actions,.header-actions,.top-actions){gap:8px}
+@media(pointer:coarse){button{touch-action:manipulation}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}
+@media(max-width:930px){
+ body:has(.header-preview-button){min-width:0;overflow:auto}
+ .app-shell:has(.header-preview-button){height:auto;min-height:100dvh;display:block}
+ .app-shell:has(.header-preview-button) .topbar{position:sticky;top:0;z-index:10;min-height:56px;padding:6px 12px}
+ .app-shell:has(.header-preview-button) :is(.brand strong,.brand .divider,.save-state,.brand-mark,.preview-modal footer span){display:none}
+ .app-shell:has(.header-preview-button) .brand span:last-child{font-size:14px}
+ .app-shell:has(.header-preview-button) .header-actions{gap:3px}
+ .header-preview-button{min-width:0;padding:0 10px;font-size:13px}
+ .app-shell:has(.header-preview-button) .workspace{display:flex;flex-direction:column}
+ .sidebar.left-sidebar{height:auto;max-height:38vh;min-height:200px;padding:12px;overflow:auto}
+ .app-shell:has(.header-preview-button) .editor{height:60dvh;min-height:380px}
+ .sidebar.inspector{border:0;padding:18px}
+ .app-shell:has(.header-preview-button) .statusbar{overflow:auto;white-space:nowrap}
+ .preview-modal>footer{justify-content:center}
+ .preview-modal>footer>span{display:none}
+}
+@media(max-height:680px){body:has(.header-preview-button){overflow:auto}}

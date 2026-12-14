@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>封面工作室</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./src-389de4946edf/style.css?v=reference-overlay-2"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>封面工作室</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./src-eb50589ca963/style.css?v=reference-overlay-2"><link rel="stylesheet" href="../../theme.css"><script src="../../export.js"></script></head>
 <body>
 <script>try{if(localStorage.getItem('cover-studio:theme')==='dark')document.documentElement.dataset.theme='dark';}catch{}</script>
 <header class="topbar">
  <div class="identity"><h1>封面工作室</h1><span>COVER STUDIO</span></div>
- <div class="top-actions"><button id="theme-toggle" type="button" aria-pressed="false">暗色模式</button><div class="export-actions"><select id="export-quality" aria-label="导出尺寸" title="2K / 4K 按长边计算；原图按图片长边像素并保持封面比例；最高至少 8K"><option value="2k">2K · 长边 2048</option><option value="4k">4K · 长边 4096</option><option value="original">原图 · 原图长边</option><option value="highest" selected>最高 · 8K 及以上</option></select><button id="export" class="primary">导出 PNG</button></div></div>
+ <div class="top-actions"><button id="theme-toggle" type="button" aria-pressed="false">暗色模式</button><div class="export-actions"><select id="export-quality" aria-label="导出尺寸" title="2K / 4K 按长边计算；原图按图片长边像素并保持封面比例；最高至少 8K"><option value="2k">2K · 长边 2048</option><option value="4k">4K · 长边 4096</option><option value="original">原图 · 原图长边</option><option value="highest" selected>最高 · 8K 及以上</option></select><button disabled id="export" class="primary">导出 PNG</button></div></div>
 </header>
 <nav class="workspace-nav" aria-label="工作区"><button data-jump="editor">文字</button><button data-jump="studio">画布</button><button data-jump="inspector">模板与随机</button></nav>
 <main class="workspace">
@@ -13,8 +13,8 @@
   <div class="panel-heading"><h2>文字编辑</h2></div>
   
   <section class="primary-fields">
-   <div class="field-top"><label for="title">主标题</label><span id="title-count" aria-hidden="true"></span></div><textarea id="title" placeholder="项目名称，可回车分行" maxlength="160" rows="3"></textarea>
-   <div class="field-top"><label for="subtitle">副标题</label><span id="subtitle-count" aria-hidden="true"></span></div><textarea id="subtitle" placeholder="项目类型、地点或一句亮点" maxlength="240" rows="3"></textarea>
+   <div class="field-top"><label for="title">主标题</label><span id="title-count" aria-hidden="true"></span></div><textarea disabled id="title" placeholder="项目名称，可回车分行" maxlength="160" rows="3"></textarea>
+   <div class="field-top"><label for="subtitle">副标题</label><span id="subtitle-count" aria-hidden="true"></span></div><textarea disabled id="subtitle" placeholder="项目类型、地点或一句亮点" maxlength="240" rows="3"></textarea>
   </section>
 
 <div id="paragraph-editor" hidden><label for="free-paragraphs">分段内容</label><textarea id="free-paragraphs" maxlength="1800" rows="8" placeholder="每段之间空一行；段内回车保留换行。"></textarea><p class="field-hint">空一行分段，最多 8 个文字块。名称使用上方名称字段。</p></div>
@@ -117,5 +117,5 @@
 <dialog id="style-gallery"><div class="gallery-top"><div><h2>样式总览</h2><p>选择模板，修改文字并上传背景即可生成封面。</p></div><button id="close-gallery" aria-label="关闭样式总览">关闭</button></div><div id="gallery-grid"></div></dialog>
 <dialog id="reference-dialog"><div class="gallery-top"><div><h2>参考原图与当前封面</h2><p id="reference-caption"></p></div><button id="close-reference" aria-label="关闭原图对照">关闭</button></div><div class="comparison"><div id="reference-frames"></div><div id="reference-rebuild" class="current-result"><span>模板默认排版</span><div id="reference-baseline"></div><label id="reference-opacity-control" for="reference-opacity">叠加原图 <output id="reference-opacity-value">0%</output></label><input id="reference-opacity" type="range" min="0" max="100" value="0" aria-label="原图叠加透明度"></div><div class="current-result"><span>当前封面</span><canvas id="comparison-canvas"></canvas></div></div></dialog>
 <dialog id="cover-dialog"><div class="cover-dialog-top"><h2 id="large-cover-title">封面大图</h2><button id="close-cover" aria-label="关闭封面大图">关闭</button></div><div class="cover-large-stage"><canvas id="large-cover"></canvas></div></dialog>
-<script type="module" src="./src-389de4946edf/app.js?v=template-visibility-3"></script>
+<script type="module" src="./src-eb50589ca963/app.js?v=template-visibility-3"></script>
 </body></html>
