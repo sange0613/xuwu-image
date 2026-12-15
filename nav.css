@@ -28,14 +28,20 @@ article a{color:#095cc7;text-decoration:none;font-weight:600;background:#edf5ff;
 #night{padding:8px;display:grid;place-items:center}
 .focus #night{display:none}
 .night{color-scheme:dark}
-.night :is(body,iframe){background:#10151e;color:#e5ecf7}
-.night :is(header,dialog,.focus #expand){background:#181e29;color:#e5ecf7;border-color:#343f50}
-.night :is(button,nav button,#recent,dialog p,dialog small){color:#bcc8dc;border-color:#384354}
-.night :is(button:hover,#recent:hover,nav button[aria-pressed=true],article a){background:#203e63;color:#a4cfff}
-.night article{border-color:#344158}
-.night #toast{background:#dfeafa;color:#132238}
+.night :is(body,iframe){background:#181816;color:#ecece7}
+.night :is(header,dialog,.focus #expand){background:#222220;color:#ecece7;border-color:#393936}
+.night :is(button,nav button,#recent,dialog p,dialog small){color:#bcbcb6;border-color:#41413d}
+.night :is(button:hover,#recent:hover,nav button[aria-pressed=true],article a){background:#373733;color:#f2f2ed}
+.night article{border-color:#393936}
+.night #toast{background:#ecece7;color:#222220}
 @media(max-width:1300px){header{gap:6px;padding-inline:10px}nav button{padding-inline:8px}}
 @media(max-width:1140px){nav button svg{display:none}}
 @media(max-width:760px){header{grid-template-columns:1fr auto auto auto auto!important}}
-.night #night{background:#243955;color:#f9d38d}
-.night #night:hover{background:#304b70}
+.night #night{background:#343431;color:#ecece7}
+.night #night:hover{background:#444440}
+.night header b svg rect{fill:#ecece7}
+.night header b svg path{stroke:#222220}
+.night header b svg circle{fill:#222220}
+.night nav button[aria-pressed=true]{background:#ecece7;color:#222220}
+.night #recent[data-full]::after{background:#ecece7;border-color:#222220}
+.night dialog::backdrop{background:#0008}
