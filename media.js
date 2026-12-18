@@ -1,0 +1,130 @@
+;(()=>{
+ const open=document.createElement('button')
+ open.id='media'; open.title='共享素材';open.setAttribute('aria-label','共享素材')
+ open.innerHTML=icon('M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M15 9h.1')+'<span>素材</span>'
+ document.querySelector('#recent').before(open)
+ const panel=document.createElement('dialog')
+ panel.id='library'
+ panel.setAttribute('aria-label','共享素材')
+ panel.innerHTML='<div><strong>共享素材</strong><button data-add>添加图片</button><button data-clear>清空</button><button aria-label="关闭">✕</button></div><p>原图和导出图片仅存此浏览器，自动恢复最近 20 张，合计最多 128 MB。</p><input hidden multiple type="file" accept="image/*"><section></section><p role="status"></p>'
+ document.body.append(panel)
+ const grid=panel.querySelector('section'), picker=panel.querySelector('input'),status=panel.querySelector('[role=status]')
+ const items=[],limit=128*1024*1024
+ let db,urls=[],timer
+ const notify=message=>{
+  if(panel.open){status.textContent=message;return}
+  let node=document.getElementById('media-note')
+  if(!node){node=document.createElement('output');node.id='media-note';document.body.append(node)}
+  node.textContent=message;clearTimeout(timer);timer=setTimeout(()=>node.remove(),3500)
+ }
+ function draw(){
+  urls.forEach(url=>URL.revokeObjectURL(url));urls=[]
+  grid.replaceChildren()
+  if(!panel.open)return
+  if(!items.length)grid.textContent='添加图片，或将图片拖到顶部工具名称上。'
+  for(const file of items){
+   const row=document.createElement('section')
+   row.innerHTML='<img loading="lazy" alt=""><section><span></span><select aria-label="目标工具"></select><button>发送</button></section><button aria-label="移除">✕</button>'
+   const url=URL.createObjectURL(file);urls.push(url);row.firstChild.src=url
+   row.firstChild.decoding='async'
+   const label=row.querySelector('span');label.title=label.textContent=file.name
+   const select=row.querySelector('select')
+   tools.forEach(([id,name])=>select.add(new Option(name,id,false,!!document.querySelector('iframe#'+id+':not(.off)'))))
+   row.querySelector('button').onclick=()=>send(select.selectedIndex,[file])
+   row.lastChild.onclick=()=>{items.splice(items.indexOf(file),1);save();draw()}
+   grid.append(row)
+  }
+ }
+ const unavailable=()=>{db=null;status.textContent='本机存储不可用，新素材仅本次有效。'}
+ function save(){
+  if(!db)return
+  try{
+   const tx=db.transaction('media','readwrite')
+   tx.onabort=unavailable
+   tx.objectStore('media').put(items,'files')
+  }catch{unavailable()}
+ }
+ const restore=()=>new Promise(resolve=>{
+  try{
+   const req=indexedDB.open('xuwu-image-media-v1',1)
+   req.onupgradeneeded=()=>req.result.createObjectStore('media')
+   req.onerror=()=>{unavailable();resolve()}
+   req.onsuccess=()=>{
+    db=req.result
+    const read=db.transaction('media').objectStore('media').get('files')
+    read.onsuccess=()=>{items.push(...read.result||[]);draw();resolve()}
+    read.onerror=()=>{unavailable();resolve()}
+   }
+  }catch{unavailable();resolve()}
+ })
+ let pending
+ function ready(){return pending??=restore()}
+ const images=files=>Array.from(files||[]).filter(f=>f.size&&(/^image\//.test(f.type)||/\.(png|jpe?g|webp|bmp|avif|gif)$/i.test(f.name)))
+ async function remember(files){
+  const batch=images(files)
+  if(!batch.length)return
+  await ready()
+  for(const f of batch){
+   if(f.size>limit){notify('超过 128 MB，未加入共享素材');continue}
+   const i=items.findIndex(x=>x.name===f.name&&x.size===f.size&&x.lastModified===f.lastModified)
+   if(i>=0)items.splice(i,1)
+   items.unshift(f)
+   while(items.length>20||items.reduce((n,x)=>n+x.size,0)>limit)items.pop()
+  }
+  save();draw()
+ }
+ open.onclick=()=>{panel.showModal();ready();draw()}
+ panel.onclose=draw
+ panel.querySelector('[aria-label="关闭"]').onclick=()=>panel.close()
+ panel.querySelector('[data-add]').onclick=()=>picker.click()
+ picker.onchange=()=>{remember(picker.files);picker.value=''}
+ panel.querySelector('[data-clear]').onclick=async()=>{await ready();if(items.length&&confirm('清空本浏览器的共享素材？')){items.length=0;save();draw()}}
+ const record=window.xwRecord
+ window.xwRecord=(blob,name,id)=>{
+  record(blob,name,id)
+  if(blob.size<=limit)remember([new File([blob],name,{type:blob.type})])
+ }
+ const linked=new WeakSet()
+ function watch(frame){
+  const doc=frame.contentDocument
+  if(!doc||linked.has(doc))return
+  linked.add(doc)
+  doc.addEventListener('change',e=>{if(e.target.type==='file')remember(e.target.files)},true)
+  for(const event of ['drop','paste'])doc.addEventListener(event,e=>remember((e.dataTransfer||e.clipboardData)?.files),true)
+ }
+ document.addEventListener('load',e=>{if(e.target.tagName==='IFRAME')watch(e.target)},true)
+ document.querySelectorAll('iframe').forEach(watch)
+ async function send(index,files){
+  const [id,name]=tools[index]
+  if(!files.length)return notify('请选择图片')
+  nav.children[index].click()
+  const frame=document.getElementById(id)
+  const selector=({type:'.background-image-upload input',random:'#upload',plan:'input[accept*="application/pdf"]'})[id]||'input[type=file]'
+  for(let i=0;i<150;i++){
+   const doc=frame.contentDocument,input=doc?.querySelector(selector)
+   if(input&&!input.disabled&&(id!=='random'||doc.body.hasAttribute('data-ready'))){
+    if(!input.multiple&&files.length>1)return notify(name+' 每次只能接收一张图')
+    watch(frame)
+    const dt=new DataTransfer()
+    files.forEach(f=>dt.items.add(f))
+    input.files=dt.files
+    input.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}))
+    panel.close();notify('已发送到'+name+' · '+files.length+' 张')
+    return
+   }
+   await new Promise(resolve=>setTimeout(resolve,100))
+  }
+  notify('请等待工具就绪后重试')
+ }
+ Array.from(nav.children).forEach((btn,index)=>{
+  btn.ondragover=e=>{e.preventDefault();btn.classList.add('receiving')}
+  btn.ondragleave=()=>btn.classList.remove('receiving')
+  btn.ondrop=e=>{e.preventDefault();btn.classList.remove('receiving');send(index,images(e.dataTransfer.files))}
+  btn.addEventListener('pointerenter',()=>{
+   const id=tools[index][0]
+   if(document.getElementById(id)||navigator.connection?.saveData)return
+   const link=document.createElement('link')
+   link.rel='prefetch';link.href='./apps/'+id+'/index.html';document.head.append(link)
+  },{once:true})
+ })
+})()

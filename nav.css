@@ -45,3 +45,18 @@ article a{color:#095cc7;text-decoration:none;font-weight:600;background:#edf5ff;
 .night nav button[aria-pressed=true]{background:#ecece7;color:#222220}
 .night #recent[data-full]::after{background:#ecece7;border-color:#222220}
 .night dialog::backdrop{background:#0008}
+#media{display:flex;align-items:center;gap:6px;font-size:13px}
+header>button:is(#media,#recent,#backup,#night,#expand){height:34px;padding:8px;border:1px solid #dfe5ed;border-radius:9px}
+.night header>button:is(#media,#recent,#backup,#night,#expand){border-color:#41413d}
+.focus #media{display:none}
+nav button.receiving{outline:2px dashed #3984eb;outline-offset:-2px}
+#library{width:min(500px,96vw);max-height:80dvh}
+#library>section>section{display:flex;align-items:center;gap:12px;border-top:1px solid #8883;padding:12px 0}
+#library img{width:72px;height:72px;border-radius:9px;object-fit:contain;background:#8881}
+#library section section section{min-width:0;flex:1}
+#library span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:7px}
+#library select{padding:6px;border:1px solid #8886;border-radius:7px;font:inherit;background:transparent;color:inherit}
+#library select+button,#library [data-add]{background:#1564d4;color:white;margin-left:6px}
+#media-note{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);background:#20252c;color:white;padding:10px 16px;border-radius:10px;z-index:6}
+@media(max-width:1320px){#media span,#recent span{display:none}}
+@media(max-width:760px){header{grid-template-columns:1fr repeat(5,auto)!important;gap:0 4px}#library{padding:12px}#library button{padding:7px}}
