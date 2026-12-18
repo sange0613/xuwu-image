@@ -1,5 +1,5 @@
 window.xwArchive=(()=>{
- const keys=['xuwu.collage.presets.v1','watermark-settings-v1','zijian-brand-v1','zijian-saved-layout-records-v1','zijian-layout-library-sync-v1','zijian-editor-state-v1','cover-studio:theme','cover-studio:personal-templates','floor-plan-custom-name','xw.compression','xw.appearance','xuwu.last']
+ const keys=['xw.flow.v1','xuwu.collage.presets.v1','watermark-settings-v1','zijian-brand-v1','zijian-saved-layout-records-v1','zijian-layout-library-sync-v1','zijian-editor-state-v1','cover-studio:theme','cover-studio:personal-templates','floor-plan-custom-name','xw.compression','xw.appearance','xuwu.last']
  const stores={'cover-studio-history':'history','original-page-pdf-studio':'projects','keyval-store':'keyval','xw-custom':'assets'}
  const open=name=>new Promise((resolve,reject)=>{
   const req=indexedDB.open(name,1)

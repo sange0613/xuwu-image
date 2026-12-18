@@ -34,3 +34,9 @@ html:not([data-theme=dark]) :is(.topbar-actions,.header-actions,.top-actions){ga
  .preview-modal>footer>span{display:none}
 }
 @media(max-height:680px){body:has(.header-preview-button){overflow:auto}}
+@media screen{
+ :is(header,aside,.inspector,.sidebar,.toolbar,.controls,.settings-panel,.panel) :is(button,select,input[type=text],input[type=number],textarea):not(.swatch,.palette-card,[role=switch],[aria-pressed=true],.color-swatch){border-radius:8px}
+ :is(header,aside,.inspector,.sidebar,.toolbar,.controls,.settings-panel,.panel) :is(button,select,input,textarea){font-family:system-ui,"Microsoft YaHei",sans-serif}
+ :is(header,aside,.inspector,.sidebar,.toolbar,.controls,.settings-panel,.panel) button{transition:background-color .12s,border-color .12s}
+ input:is([type=range],[type=checkbox],[type=radio]){accent-color:#1266dc}
+}

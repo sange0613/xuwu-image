@@ -60,3 +60,33 @@ nav button.receiving{outline:2px dashed #3984eb;outline-offset:-2px}
 #media-note{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);background:#20252c;color:white;padding:10px 16px;border-radius:10px;z-index:6}
 @media(max-width:1320px){#media span,#recent span{display:none}}
 @media(max-width:760px){header{grid-template-columns:1fr repeat(5,auto)!important;gap:0 4px}#library{padding:12px}#library button{padding:7px}}
+#flow{font-size:13px;font-weight:600;background:#e9f2ff;color:#095cc7;height:34px;padding:0 10px}
+.night #flow{background:#41413d;color:white}
+.focus #flow{display:none}
+#tasks{max-height:92dvh;width:min(470px,96vw)}
+#tasks form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+#tasks label{display:grid;font-size:13px;gap:6px;min-width:0}
+#tasks :is(input,select),#tasks button:not(#dismiss),#library>div:nth-of-type(2) :is(button,select){background:transparent;color:inherit;border:1px solid #8885;border-radius:9px;padding:8px;font:inherit}
+#tasks :is(input,select){width:100%}
+#tasks #run{background:#1266dc;color:white;align-self:end;border-color:transparent}
+#tasks img{width:100%;height:134px;object-fit:contain;background:#8881;border-radius:10px}
+#tasks progress{width:100%;height:7px;accent-color:#1266dc}
+#tasks div{margin:10px 0;flex-wrap:wrap}
+#tasks hr{border:none;border-top:1px solid #8884;margin:18px 0}
+#tasks button:disabled{opacity:.5}
+#tasks small,#tasks p{line-height:1.6;overflow-wrap:anywhere}
+#library>div:nth-of-type(2){gap:5px;flex-wrap:wrap;font-size:13px;margin-bottom:10px}
+#library input[type=checkbox]{accent-color:#1266dc;width:17px;height:17px;margin:0;flex:none}
+@media(max-width:1430px){header{gap:5px;padding-inline:8px}nav button{padding-inline:7px}#media span,#recent span{display:none}}
+@media(max-width:760px){header{grid-template-columns:1fr repeat(6,auto)!important;gap:0 3px}header b{font-size:0}#library>section>section{gap:6px}#library img{width:50px;height:50px}}
+@media(max-width:380px){header b{display:none}header{grid-template-columns:repeat(6,auto)!important}}
+#tasks button#run:not(#dismiss){background:#1266dc;color:#fff;border-color:#1266dc;font-weight:600}
+#tasks button:not(#dismiss):not(:disabled):hover{background:#828fa324}
+#tasks #quick{margin:-20px -20px 10px;padding:12px 18px;position:sticky;top:-20px;background:inherit;border-bottom:1px solid #8883;z-index:1;gap:6px}
+#tasks #quick button{font-size:13px;padding:7px}
+#tasks [id]{scroll-margin-block-start:68px}
+#tasks #quick strong{font-size:16px}
+#tasks #quick button:not(#dismiss){border:0;color:#1566d8}
+.night #tasks #quick button:not(#dismiss){color:#9bc5ff}
+#tasks{background:white}
+.night #tasks{background:#222220}

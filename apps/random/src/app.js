@@ -196,7 +196,14 @@ function scheduleCheckpoint(){
  checkpointQueued=true;
  queueMicrotask(()=>{checkpointQueued=false;checkpoint();});
 }
-function edited(){scheduleCheckpoint();active=-1;document.querySelectorAll('.history-card').forEach(b=>b.classList.remove('active'));updateHistoryNavigation();paint();}
+let autoDraftTimer
+ function edited(){
+ clearTimeout(autoDraftTimer)
+ autoDraftTimer=setTimeout(()=>{if(image&&active===-1){
+  if(history[0]?.kind==='自动草稿')history.shift()
+  remember('自动草稿')
+ }},700)
+ scheduleCheckpoint();active=-1;document.querySelectorAll('.history-card').forEach(b=>b.classList.remove('active'));updateHistoryNavigation();paint();}
 function remember(kind='随机'){if(!image)return;const thumbnail=document.createElement('canvas');render(thumbnail,state,image,150);history.unshift({state:structuredClone(state),image,imageName,backgroundImage,backgroundName,userUploaded,copyEdited,kind,thumbnail:thumbnail.toDataURL('image/png')});history=history.slice(0,historyLimit);active=0;showHistory();persistHistory();}
 function rememberBeforeRandom(){if(active===-1||!history.length)remember('起点');}
 function restoreHistory(i,notify=true){const entry=history[i];if(!entry)return;state=structuredClone(entry.state);image=entry.image;imageName=entry.imageName;backgroundImage=entry.backgroundImage||null;backgroundName=entry.backgroundName||'';userUploaded=Boolean(entry.userUploaded);copyEdited=Boolean(entry.copyEdited);active=i;mode=state.combination?'combine':String(state.layout);$('style-group').value=styleFamily(catalog[state.layout]);$('style-source').value='全部';$('style-search').value='';sync();showStyles();showHistory();persistHistory();refreshSelectedSample();if(notify)scheduleCheckpoint();if(notify)toast('已恢复这张封面');}

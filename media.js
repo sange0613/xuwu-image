@@ -17,7 +17,19 @@
   if(!node){node=document.createElement('output');node.id='media-note';document.body.append(node)}
   node.textContent=message;clearTimeout(timer);timer=setTimeout(()=>node.remove(),3500)
  }
+ const selected=new Set()
+ const multi=document.createElement('div')
+ multi.innerHTML='<button>全选</button><select aria-label="多选目标"></select><button>发送所选</button><button>批量处理</button>'
+ grid.before(multi)
+ const dest=multi.querySelector('select')
+ tools.forEach(([id,name])=>{if(['collage','compress','pdf','watermark'].includes(id))dest.add(new Option('发到'+name,id))})
+ multi.firstChild.onclick=()=>{if(selected.size===items.length)selected.clear();else items.forEach(f=>selected.add(f));draw()}
+ multi.children[2].onclick=()=>send(tools.findIndex(t=>t[0]===dest.value),Array.from(selected))
+ multi.lastChild.onclick=()=>{if(!selected.size)return notify('请先选择图片');panel.close();window.xwBatch(Array.from(selected))}
  function draw(){
+  for(const f of selected)if(!items.includes(f))selected.delete(f)
+  multi.firstChild.textContent=selected.size&&selected.size===items.length?'取消':'全选'
+  multi.children[2].textContent='发送所选 '+selected.size
   urls.forEach(url=>URL.revokeObjectURL(url));urls=[]
   grid.replaceChildren()
   if(!panel.open)return
@@ -32,6 +44,10 @@
    tools.forEach(([id,name])=>select.add(new Option(name,id,false,!!document.querySelector('iframe#'+id+':not(.off)'))))
    row.querySelector('button').onclick=()=>send(select.selectedIndex,[file])
    row.lastChild.onclick=()=>{items.splice(items.indexOf(file),1);save();draw()}
+   const check=document.createElement('input')
+   check.type='checkbox';check.checked=selected.has(file);check.setAttribute('aria-label','选择 '+file.name)
+   check.onchange=()=>{if(check.checked)selected.add(file);else selected.delete(file);draw()}
+   row.prepend(check)
    grid.append(row)
   }
  }
@@ -84,11 +100,40 @@
   record(blob,name,id)
   if(blob.size<=limit)remember([new File([blob],name,{type:blob.type})])
  }
+ window.xwSaved=(blob,name,id,category)=>{
+  notify('已保存 · '+category+' / '+name)
+  if(blob.size<=limit)remember([new File([blob],name,{type:blob.type})])
+ }
+ function shortcuts(doc){
+  doc.addEventListener('keydown',e=>{
+   if(!(e.ctrlKey||e.metaKey)||e.altKey||e.shiftKey||document.querySelector('dialog[open]'))return
+   const frame=main.querySelector('iframe:not(.off)'),d=frame?.contentDocument
+   if(!d)return
+   const selectors={collage:'.header-export',compress:'.primary-button',watermark:'header button.primary',pdf:'footer .primary',type:'.export-button',random:'#export',plan:'[aria-label="导出作品"]'}
+   const key=e.key.toLowerCase()
+   if(key==='s'){
+    e.preventDefault();e.stopImmediatePropagation()
+    const action=d.querySelector(selectors[frame.id])||(frame.id==='pdf'&&d.querySelector('.header-preview-button'))
+    if(action&&!action.disabled)action.click();else notify('请先准备好导出内容')
+   }
+   if(key==='z'&&!e.target.closest?.('input,textarea,[contenteditable=true]')){
+    const undo=d.querySelector('[aria-label="撤销裁剪"],[aria-label="撤销"],#undo,[title^="撤销"]')
+    if(undo||frame.contentWindow.xwUndo){e.preventDefault();e.stopImmediatePropagation();if(undo)undo.click();else frame.contentWindow.xwUndo()}
+   }
+  },true)
+  doc.addEventListener('paste',e=>{
+   const batch=images(e.clipboardData?.files)
+   if(!batch.length||document.querySelector('dialog[open]'))return
+   e.preventDefault();e.stopImmediatePropagation()
+   send(tools.findIndex(t=>t[0]===main.querySelector('iframe:not(.off)')?.id),batch)
+  },true)
+ }
+ shortcuts(document)
  const linked=new WeakSet()
  function watch(frame){
   const doc=frame.contentDocument
   if(!doc||linked.has(doc))return
-  linked.add(doc)
+  linked.add(doc);shortcuts(doc)
   doc.addEventListener('change',e=>{if(e.target.type==='file')remember(e.target.files)},true)
   for(const event of ['drop','paste'])doc.addEventListener(event,e=>remember((e.dataTransfer||e.clipboardData)?.files),true)
  }
