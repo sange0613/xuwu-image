@@ -143,7 +143,7 @@
  }
  const clean=s=>s.replace(/[\\/:*?"<>|\x00-\x1f]/g,'-').replace(/[. ]+$/,'')||'图片'
  async function save(blob,name,id,root=folder){
-  const category=tools.find(t=>t[0]===id)?.[1]||'批量处理'
+  const category=id==='case'?'案例出图':tools.find(t=>t[0]===id)?.[1]||'批量处理'
   const write=async()=>{
    const dir=await root.getDirectoryHandle(category,{create:true})
    const ext=name.match(/\.[^.]+$/)?.[0]||''
@@ -155,7 +155,7 @@
    const handle=await dir.getFileHandle(file,{create:true})
    const out=await handle.createWritable()
    try{await out.write(blob);await out.close()}catch(e){await out.abort().catch(()=>{});throw e}
-   if(id!=='batch')window.xwSaved(blob,file,id,category)
+   if(id!=='batch'&&id!=='case')window.xwSaved(blob,file,id,category)
   }
   return navigator.locks.request('xw-folder-write',write)
  }

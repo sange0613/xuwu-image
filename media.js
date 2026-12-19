@@ -26,6 +26,10 @@
  multi.firstChild.onclick=()=>{if(selected.size===items.length)selected.clear();else items.forEach(f=>selected.add(f));draw()}
  multi.children[2].onclick=()=>send(tools.findIndex(t=>t[0]===dest.value),Array.from(selected))
  multi.lastChild.onclick=()=>{if(!selected.size)return notify('请先选择图片');panel.close();window.xwBatch(Array.from(selected))}
+ const cases=document.createElement('button')
+ cases.textContent='生成案例'
+ cases.onclick=()=>{if(!selected.size)return notify('请先选择图片');panel.close();window.xwCase([...selected])}
+ multi.append(cases)
  function draw(){
   for(const f of selected)if(!items.includes(f))selected.delete(f)
   multi.firstChild.textContent=selected.size&&selected.size===items.length?'取消':'全选'
