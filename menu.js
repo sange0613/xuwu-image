@@ -1,1 +1,1 @@
-const tools=[["collage","图片拼图"],["compress","图片压缩"],["watermark","图片水印"],["pdf","转 PDF"],["type","字间排版"],["random","随机封面"],["plan","彩平图"]]
+const tools=[["collage","图片拼图"],["compress","图片压缩"],["watermark","图片编辑"],["pdf","转 PDF"],["type","字间排版"],["random","随机封面"],["plan","彩平图"]]
