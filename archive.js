@@ -1,5 +1,5 @@
 window.xwArchive=(()=>{
- const keys=['xw.flow.v1','xuwu.collage.presets.v1','watermark-settings-v1','zijian-brand-v1','zijian-saved-layout-records-v1','zijian-layout-library-sync-v1','zijian-editor-state-v1','cover-studio:theme','cover-studio:personal-templates','floor-plan-custom-name','xw.compression','xw.appearance','xuwu.last']
+ const keys=['xw.case.style','xw.case.brand','xw.flow.v1','xuwu.collage.presets.v1','watermark-settings-v1','zijian-brand-v1','zijian-saved-layout-records-v1','zijian-layout-library-sync-v1','zijian-editor-state-v1','cover-studio:theme','cover-studio:personal-templates','floor-plan-custom-name','xw.compression','xw.appearance','xuwu.last']
  const stores={'cover-studio-history':'history','original-page-pdf-studio':'projects','keyval-store':'keyval','xw-custom':'assets'}
  const open=name=>new Promise((resolve,reject)=>{
   const req=indexedDB.open(name,1)
@@ -62,7 +62,7 @@ window.xwArchive=(()=>{
   if(offset!==raw.size||data.format!=='xuwu-image'||data.version!==1||!Number.isFinite(Date.parse(data.created)))throw Error('文件版本或长度不匹配')
   for(const [k,v] of Object.entries(data.local)){
    if(!keys.includes(k)||typeof v!=='string')throw Error('未知设置')
-   if(!['xuwu.last','xw.appearance','floor-plan-custom-name','cover-studio:theme'].includes(k))JSON.parse(v)
+   if(!['xw.case.style','xw.case.brand','xuwu.last','xw.appearance','floor-plan-custom-name','cover-studio:theme'].includes(k))JSON.parse(v)
   }
   for(const name of Object.keys(stores)){
    const rows=data.db[name]

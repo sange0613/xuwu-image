@@ -1,14 +1,8 @@
 ;(()=>{
- const entry=document.createElement('button')
- entry.textContent='案例';entry.title='案例一键生成';entry.id='case-entry'
- document.querySelector('#flow').before(entry)
+ const entry=document.getElementById('case-entry')
  const panel=document.createElement('dialog')
  panel.id='case-panel'
  panel.innerHTML=`<style>
- #case-entry{font-size:13px;padding:8px;font-weight:600}
- .focus #case-entry{display:none}
- @media(max-width:760px){body header{grid-template-columns:1fr repeat(7,auto)!important}}
- @media(max-width:380px){body header{grid-template-columns:repeat(7,auto)!important}}
  #case-panel{width:min(990px,96vw);max-height:92dvh;padding:22px}
  #case-panel section{min-width:0}
  #case-panel .layout{display:grid;grid-template-columns:228px 1fr;gap:22px;margin-top:16px}
@@ -145,6 +139,11 @@
    fig.append(canvas,label);sheet.append(fig)
   })
   note()
+ }
+ for(const key of ['style','brand']){
+  const el=$('[name='+key+']')
+  try{el.value=localStorage.getItem('xw.case.'+key)??el.value}catch{}
+  el.addEventListener('input',()=>{try{localStorage.setItem('xw.case.'+key,el.value)}catch{}})
  }
  panel.oninput=e=>{if(!busy&&e.target!==picker)render()}
  run.onclick=async()=>{

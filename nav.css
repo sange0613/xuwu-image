@@ -90,3 +90,29 @@ nav button.receiving{outline:2px dashed #3984eb;outline-offset:-2px}
 .night #tasks #quick button:not(#dismiss){color:#9bc5ff}
 #tasks{background:white}
 .night #tasks{background:#222220}
+body header.simple{gap:14px;height:50px;padding:0 16px;display:flex}
+.simple nav{gap:5px}
+.simple nav button{padding:0 11px}
+#more{display:flex;align-items:center;gap:5px;font-size:13px;border:1px solid #8884;height:33px;padding:0 10px}
+#more:not([data-progress=""])[data-progress]::before{content:attr(data-progress)}
+#extras{position:fixed;z-index:10;right:14px;top:46px;padding:6px;width:194px;border-radius:13px;border:1px solid #8883;background:white;box-shadow:0 10px 36px #17243424;max-height:calc(100dvh - 60px);overflow:auto}
+.night #extras{background:#262624}
+#extras button:is([id]){display:flex;align-items:center;justify-content:flex-start;gap:11px;width:100%;height:36px;background:transparent;color:inherit;font-size:13px;font-weight:500;border:0;padding:0 12px!important}
+#extras button:is([id]):hover,#more[aria-expanded=true]{background:#80899920}
+#extras button svg{width:16px;height:16px}
+#extras button span{display:inline}
+#extras #night::after{content:attr(data-caption)}
+#extras #expand::after{content:'隐藏导航'}
+#extras #recent::after{right:12px;top:14px;border:0}
+#extras hr{border:0;border-top:1px solid #8883;margin:5px}
+body.focus header.simple{height:0}
+.focus .simple #more{position:fixed;right:12px;bottom:12px;z-index:3;background:white}
+.night .focus .simple #more{background:#262624}
+@media(min-width:1000px){.simple nav button svg{display:block}}
+@media(max-width:1050px){.simple nav button{padding:0 7px}.simple nav{gap:2px}header.simple b{display:none}}
+@media(max-width:800px){
+ body:not(.focus) header.simple{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:34px 34px;gap:2px;height:80px;padding:4px}
+ .simple nav{display:contents}
+ .simple nav button,.simple #more{justify-content:center;padding:0;font-size:13px}
+ .simple #extras{top:76px;right:5px;max-height:calc(100dvh - 84px)}
+}

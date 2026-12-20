@@ -4,8 +4,8 @@
  document.querySelector('#media').after(button)
  const dialog=document.createElement('dialog')
  dialog.id='tasks'
- dialog.innerHTML=`<div id="quick"><strong>批量处理</strong><button id="jumpDraft">草稿</button><button id="jumpSettings">目录与离线</button><button id="dismiss" aria-label="关闭">✕</button></div>
- <p>调整尺寸 → 添加文字水印 → 编号导出</p>
+ dialog.innerHTML=`<div id="quick"><strong>批量处理</strong><button id="dismiss" aria-label="关闭">✕</button></div>
+ <section data-part="batch">
  <input type="file" multiple accept="image/*" hidden>
  <div><button id="choose">选择图片</button><small id="summary">也可从素材库多选</small></div>
  <img hidden alt="第一张图片预览"><small id="dimensions"></small>
@@ -18,18 +18,22 @@
  <button id="run">开始导出</button></form>
  <div><button id="repeat">换图并重复上次操作</button><button id="cancel" hidden>停止</button></div>
  <progress value="0" max="1"></progress><p id="report" role="status">可关闭面板继续编辑，处理期间请保持网页打开。</p>
- <hr><strong>当前工具</strong>
+ </section><section data-part="draft">
  <div><button id="restore">恢复上次草稿</button><button id="erase">删除草稿</button></div>
  <small id="draft">自动保存在当前浏览器，刷新后可恢复。PDF、彩平图、随机封面使用工具内的草稿或历史。</small>
- <hr><strong>全局设置</strong>
+ </section><section data-part="settings">
  <div><button id="folder">选择总目录</button><button id="forget" hidden>恢复下载</button></div>
  <small id="location"></small>
- <div><button id="install">安装到桌面</button><button id="cache">离线缓存 · 约 215 MB</button></div><small id="offline"></small>`
+ <div><button id="install">安装到桌面</button><button id="cache">离线缓存 · 约 215 MB</button></div><small id="offline"></small></section>`
  document.body.append(dialog)
  const $=s=>dialog.querySelector(s),form=$('form'),input=$('[type=file]'),preview=$('img'),report=$('#report')
- const show=()=>{if(!dialog.open)dialog.showModal()}
- $('#jumpDraft').onclick=()=>$('#restore').scrollIntoView({block:'start'})
- $('#jumpSettings').onclick=()=>$('#folder').scrollIntoView({block:'start'})
+ const show=(part='batch')=>{
+  for(const section of dialog.querySelectorAll('[data-part]'))section.hidden=section.dataset.part!==part
+  $('#quick strong').textContent={batch:'批量处理',draft:'草稿管理',settings:'导出目录与离线'}[part]
+  if(!dialog.open)dialog.showModal()
+  dialog.scrollTop=0
+ }
+ window.xwSection=show
  $('#dismiss').onclick=()=>dialog.close()
  let folder,busy=false,files=[],repeat=false,stop=false,previewURL,viewer,install
  const editor=()=>main.querySelector('iframe:not(.off)').contentWindow
