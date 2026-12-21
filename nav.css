@@ -116,11 +116,3 @@ body.focus header.simple{height:0}
  .simple nav button,.simple #more{justify-content:center;padding:0;font-size:13px}
  .simple #extras{top:76px;right:5px;max-height:calc(100dvh - 84px)}
 }
-#global-drop{display:none;position:fixed;inset:54px 0 0;z-index:20;background:#1266dc18;backdrop-filter:blur(2px);pointer-events:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#1266dc}
-#global-drop.show{display:flex}
-#global-drop strong{font-size:22px;background:#fff;border:2px solid #1266dc;border-radius:14px;padding:18px 26px;box-shadow:0 8px 30px #1266dc22}
-#global-drop small{background:#fff;border-radius:7px;padding:5px 10px}
-.night #global-drop strong,.night #global-drop small{background:#262624;color:#b9d5ff}
-@media(max-width:760px){#global-drop{inset:80px 0 0}#global-drop strong{font-size:17px;padding:14px 18px}}
-/* Keep one clear drop prompt inside the active tool. */
-#global-drop{display:none!important}
