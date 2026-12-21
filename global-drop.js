@@ -15,6 +15,7 @@
  }
  function active(){return main?.querySelector('iframe:not(.off)')}
  function mount(frame){
+  return
   const doc=frame.contentDocument
   if(!doc||doc.getElementById('xw-frame-drop'))return
   const hint=doc.createElement('div');hint.id='xw-frame-drop'
