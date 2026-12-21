@@ -25,7 +25,8 @@
   update();new MutationObserver(update).observe(doc.body,{childList:true,subtree:true})
   doc.addEventListener('dragover',e=>{if(e.dataTransfer?.types?.includes('Files')){e.preventDefault();hint.style.display='flex'}},true)
   doc.addEventListener('dragleave',()=>update(),true)
-  doc.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length){e.preventDefault();send(Array.from(e.dataTransfer.files),frame);setTimeout(update,500)}},true)
+  // The parent page handles the actual drop. Keeping only the visual hint here
+  // avoids forwarding the same browser drop twice when it crosses the iframe.
  }
  function send(files,target=active()){
   const batch=imageFiles(files),frame=target,input=inputFor(frame)
