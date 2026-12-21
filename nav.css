@@ -122,3 +122,5 @@ body.focus header.simple{height:0}
 #global-drop small{background:#fff;border-radius:7px;padding:5px 10px}
 .night #global-drop strong,.night #global-drop small{background:#262624;color:#b9d5ff}
 @media(max-width:760px){#global-drop{inset:80px 0 0}#global-drop strong{font-size:17px;padding:14px 18px}}
+/* Keep one clear drop prompt inside the active tool. */
+#global-drop{display:none!important}
