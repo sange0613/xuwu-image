@@ -19,7 +19,7 @@
   if(!doc||doc.getElementById('xw-frame-drop'))return
   const hint=doc.createElement('div');hint.id='xw-frame-drop'
   hint.innerHTML='<strong>拖入图片</strong><small>'+(frame.id==='random'?'替换背景图':'拖到这里添加图片')+'</small>'
-  const style=doc.createElement('style');style.textContent=`#xw-frame-drop{position:fixed;inset:18%;z-index:999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;border:2px dashed #3185df;border-radius:18px;background:#edf6ffcc;color:#1266dc;pointer-events:none;font:14px system-ui;opacity:.95}#xw-frame-drop strong{font-size:22px}#xw-frame-drop small{font-size:13px}@media(max-width:600px){#xw-frame-drop{inset:12%;}#xw-frame-drop strong{font-size:18px}}`
+  const style=doc.createElement('style');style.textContent=`#xw-frame-drop{position:fixed;z-index:999;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,68%);min-height:150px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;border:2px dashed #3185df;border-radius:18px;background:#edf6ffea;color:#1266dc;pointer-events:none;font:14px system-ui;opacity:.96}#xw-frame-drop strong{font-size:22px}#xw-frame-drop small{font-size:13px}@media(max-width:600px){#xw-frame-drop{width:72%;min-height:120px}#xw-frame-drop strong{font-size:18px}}`
   doc.head.append(style);doc.body.append(hint)
   const update=()=>{hint.style.display=doc.querySelector('img,canvas')?'none':'flex'}
   update();new MutationObserver(update).observe(doc.body,{childList:true,subtree:true})
