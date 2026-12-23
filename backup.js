@@ -27,7 +27,7 @@ function rollback(value){
 }
 function summary(data){
  const [collage,type,random]=api.counts(data)
- return '拼图预设 '+collage+' 条 · 字间记录 '+type+' 条 · 封面模板 '+random+' 款'
+ return '拼图预设 '+collage+' 条 · 字间记录 '+type+' 条 · 封面模板 '+random+' 款 · 标注预设 '+(data.db['xw-custom'].find(([k])=>k==='note-presets-v1')?.[1]?.length||0)+' 条'
 }
 let busy=false
 async function task(fn){
