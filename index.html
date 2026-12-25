@@ -60,7 +60,9 @@ let last
 try{last=localStorage.getItem('xuwu.last')}catch{}
 for(const [id,name] of tools){
  const b=document.createElement('button')
- b.innerHTML=icon(icons[nav.children.length]);b.append(name);b.onclick=()=>select(id,name,b);nav.append(b)
+ b.innerHTML=icon(icons[nav.children.length]);b.title=name;b.setAttribute('aria-label',name)
+ b.append(({collage:'拼图',compress:'压缩',watermark:'编辑',pdf:'PDF',type:'排版',random:'封面',plan:'彩平'})[id]||name)
+ b.onclick=()=>select(id,name,b);nav.append(b)
 }
 nav.children[Math.max(0,tools.findIndex(([id])=>id===last))].click()
 expand.onclick=()=>{
