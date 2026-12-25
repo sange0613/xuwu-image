@@ -1,78 +1,79 @@
 /* Shared editor chrome. Keep document artwork and palettes independent. */
-html[data-tool]{
+html[data-xw-tool]{
  --ui-bg:#f2f4f7;--ui-surface:#fff;--ui-line:#e0e5eb;--ui-ink:#202936;--ui-sub:#637083;
  --ui-muted:#f4f6f9;--ui-selected:#e8f1ff;--ui-blue:#115ec7;--ui-primary:#1567d8;
  --ui-font:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
 }
-html[data-tool][data-night]{
+html[data-xw-tool][data-night]{
  --ui-bg:#181816;--ui-surface:#222220;--ui-line:#3c3c39;--ui-ink:#efefeb;--ui-sub:#b6b6b0;
  --ui-muted:#30302e;--ui-selected:#344966;--ui-blue:#bedaff;--ui-primary:#286ed1;
 }
-html[data-tool] :is(.app-header,header.toolbar,header.topbar){
+html[data-xw-tool] :is(.app-header,header.toolbar,header.topbar){
  color:var(--ui-ink)!important;background:var(--ui-surface)!important;
  border:0!important;border-bottom:1px solid var(--ui-line)!important;
  border-radius:0!important;box-shadow:none!important;font-family:var(--ui-font)
 }
-html[data-tool] :is(header,aside,.control-panel,.queue-panel,.statusbar,.preview-modal) :is(button,select,input,textarea){
+html[data-xw-tool] :is(header,aside,.control-panel,.queue-panel,.statusbar,.preview-modal) :is(button,select,input,textarea){
  font-family:var(--ui-font);letter-spacing:normal
 }
-html[data-tool] :is(aside.sidebar,aside.panel,aside.rail,aside.editor-panel,aside.photo-rail,.control-panel,.queue-panel,.statusbar,.left-panel,.material-inspector,.workspace-nav){
+html[data-xw-tool] :is(aside.sidebar,aside.panel,aside.rail,aside.editor-panel,aside.photo-rail,.control-panel,.queue-panel,.statusbar,.left-panel,.material-inspector,.workspace-nav){
  background:var(--ui-surface)!important;border-color:var(--ui-line)!important;color:var(--ui-ink)!important;box-shadow:none!important
 }
-html[data-tool] :is(.preview-zone,.preview-stage,.studio,.stage,.canvas-wrap,.web-app,.web-app .workspace,.web-app .actions,.preview-pages){
+html[data-xw-tool] :is(.preview-zone,.preview-stage,.studio,.stage,.canvas-wrap,.web-app,.web-app .workspace,.web-app .actions,.preview-pages){
  background:var(--ui-bg)!important;color:var(--ui-ink)
 }
-html[data-tool] .web-app::before,html[data-tool] .web-app::after{display:none}
-html[data-tool] .web-app :is(.control-panel,.queue-panel){border:1px solid var(--ui-line);border-radius:12px}
-html[data-tool] .web-app .actions{background:var(--ui-surface)!important}
-html[data-tool] :is(.brand,.identity,.topbar>h1)[data-label]::before{
+html[data-xw-tool] .web-app::before,html[data-xw-tool] .web-app::after{display:none}
+html[data-xw-tool] .web-app :is(.control-panel,.queue-panel){border:1px solid var(--ui-line);border-radius:12px}
+html[data-xw-tool] .web-app .actions{background:var(--ui-surface)!important}
+html[data-xw-tool] :is(.brand,.identity,.topbar>h1)[data-label]::before{
  content:attr(data-label);font:650 16px/1.3 var(--ui-font);white-space:nowrap;letter-spacing:0;color:var(--ui-ink)
 }
-html[data-tool] [data-label].ui-title>*{display:none!important}
-html[data-tool] .topbar>h1.ui-title{font-size:0!important}
-html[data-tool] .ui-title{display:flex!important;align-items:center;gap:0!important;margin:0!important;padding:0!important}
-html[data-tool] :is(.local-status,.local-badge,.offline,.document-state,.save-state){font:12px var(--ui-font);background:transparent;box-shadow:none;color:var(--ui-sub)}
-html[data-tool] :is(.header-actions,.topbar-actions,.top-actions,.quick-actions){gap:8px}
-html[data-tool] :is(header.app-header,header.toolbar,header.topbar) :is(button:not([role=switch],.brand-edit),select){font-size:13px;font-weight:550;border-radius:8px;box-shadow:none}
-html[data-tool] :is(.header-export,.primary-button,.header-preview-button,.export-button,button.primary,#export,#random-style,[aria-label="导出作品"],.preview-modal footer button.primary){
+html[data-xw-tool] [data-label].ui-title>*{display:none!important}
+html[data-xw-tool] .topbar>h1.ui-title{font-size:0!important}
+html[data-xw-tool] .ui-title{display:flex!important;align-items:center;gap:0!important;margin:0!important;padding:0!important}
+html[data-xw-tool] :is(.local-status,.local-badge,.offline,.document-state,.save-state){font:12px var(--ui-font);background:transparent;box-shadow:none;color:var(--ui-sub)}
+html[data-xw-tool] :is(.header-actions,.topbar-actions,.top-actions,.quick-actions){gap:8px}
+html[data-xw-tool] :is(header.app-header,header.toolbar,header.topbar) :is(button:not([role=switch],.brand-edit),select){font-size:13px;font-weight:550;border-radius:8px;box-shadow:none}
+html[data-xw-tool] :is(.header-export,.primary-button,.header-preview-button,.export-button,button.primary,#export,#random-style,[aria-label="导出作品"],.preview-modal footer button.primary){
  background:var(--ui-primary)!important;color:#fff!important;border:1px solid transparent!important;border-radius:8px!important;box-shadow:none!important;font:600 13px var(--ui-font)!important
 }
-html[data-tool] :is(.header-export,.primary-button,.header-preview-button,.export-button,button.primary,#export,#random-style,[aria-label="导出作品"]):disabled{opacity:.52!important}
-html[data-tool] :is(.inspector-nav,.segmented,.layout-switch,.view-mode,.workspace-nav,.style-tabs,.ratios,.bulk-fit-actions,.current-page-actions,.note-library,.notes,.pdf-modes) button:not(.primary){
+html[data-xw-tool] :is(.header-export,.primary-button,.header-preview-button,.export-button,button.primary,#export,#random-style,[aria-label="导出作品"]):disabled{opacity:.52!important}
+html[data-xw-tool] :is(.inspector-nav,.segmented,.layout-switch,.view-mode,.workspace-nav,.style-tabs,.ratios,.bulk-fit-actions,.current-page-actions,.note-library,.notes,.pdf-modes) button:not(.primary){
  background:var(--ui-surface);color:var(--ui-ink);border:1px solid var(--ui-line);border-radius:7px;font-size:13px
 }
-html[data-tool] :is(.inspector-nav,.segmented,.layout-switch,.view-mode,.workspace-nav,.style-tabs,.ratios,.pdf-modes) button:is(.active,[aria-pressed=true],.selected){
+html[data-xw-tool] :is(.inspector-nav,.segmented,.layout-switch,.view-mode,.workspace-nav,.style-tabs,.ratios,.pdf-modes) button:is(.active,[aria-pressed=true],.selected){
  background:var(--ui-selected)!important;color:var(--ui-blue)!important;border-color:transparent!important;font-weight:600
 }
-html[data-tool] :is(.current-page-actions,.bulk-fit-actions) button:hover{background:var(--ui-selected);color:var(--ui-blue)}
-html[data-tool] :is(aside,.control-panel,.rail) h2:not(.sidebar-fill-title){font:650 15px/1.35 var(--ui-font);color:var(--ui-ink);letter-spacing:0}
-html[data-tool] :is(aside,.control-panel,.rail) :is(select,textarea,input[type=text],input[type=number],input[type=search]):not([style]){
+html[data-xw-tool] :is(.current-page-actions,.bulk-fit-actions) button:hover{background:var(--ui-selected);color:var(--ui-blue)}
+html[data-xw-tool] :is(aside,.control-panel,.rail) h2:not(.sidebar-fill-title){font:650 15px/1.35 var(--ui-font);color:var(--ui-ink);letter-spacing:0}
+html[data-xw-tool] :is(aside,.control-panel,.rail) :is(select,textarea,input[type=text],input[type=number],input[type=search]):not([style]){
  background-color:var(--ui-surface);color:var(--ui-ink);border-color:var(--ui-line);border-radius:7px
 }
-html[data-tool] :is(.web-app .drop-zone,.canvas-frame.is-empty,.empty-import){background:var(--ui-muted)!important;border:1.5px dashed #869ebd!important;box-shadow:none;color:var(--ui-ink);border-radius:12px}
-html[data-tool] .queue-toolbar h2{font:650 17px var(--ui-font);letter-spacing:0}
-html[data-tool] .queue-toolbar p{display:none}
-html[data-tool] .canvas-empty{color:#636e80}
-html[data-tool] :is(.preview-modal,.preview-modal>header,.preview-modal>footer){background:var(--ui-surface)!important;color:var(--ui-ink);border-color:var(--ui-line)}
-html[data-tool] .pdf-stats a{color:var(--ui-blue)}
-html[data-tool] :is(.rail,.inspector,.editor-panel,.control-scroll,.sidebar,.photo-rail){scrollbar-width:thin;scrollbar-color:#8995a550 transparent}
+html[data-xw-tool] :is(.web-app .drop-zone,.canvas-frame.is-empty,.empty-import){background:var(--ui-muted)!important;border:1.5px dashed #869ebd!important;box-shadow:none;color:var(--ui-ink);border-radius:12px}
+html[data-xw-tool] .queue-toolbar h2{font:650 17px var(--ui-font);letter-spacing:0}
+html[data-xw-tool] .queue-toolbar p{display:none}
+html[data-xw-tool] .canvas-empty{color:#636e80}
+html[data-xw-tool] :is(.preview-modal,.preview-modal>header,.preview-modal>footer){background:var(--ui-surface)!important;color:var(--ui-ink);border-color:var(--ui-line)}
+html[data-xw-tool] .pdf-stats a{color:var(--ui-blue)}
+html[data-xw-tool] :is(.rail,.inspector,.editor-panel,.control-scroll,.sidebar,.photo-rail){scrollbar-width:thin;scrollbar-color:#8995a550 transparent}
 @media(min-width:1024px){
- html[data-tool] :is(header.topbar,header.app-header,header.toolbar){height:56px!important;min-height:56px!important;padding:0 20px!important;box-sizing:border-box}
- html[data-tool] :is(.header-export,.header-preview-button,.export-button,header.toolbar .primary,#export,#export-quality,.heading-open,.top-actions>.button){height:35px!important;min-height:35px!important;padding-block:0!important}
- html[data-tool=collage] .app-shell{grid-template-rows:56px minmax(0,1fr) 26px}
- html[data-tool=pdf] .app-shell{grid-template-rows:56px minmax(0,1fr) 54px}
- html[data-tool=plan] .app-shell{grid-template-rows:56px minmax(0,1fr) 48px}
- html[data-tool=compress] .workspace{height:calc(100% - 56px)}
- html[data-tool=random] .workspace{height:calc(100dvh - 56px)}
- html[data-tool=plan] .brand::before{margin-right:12px;content:'彩平图';font:650 16px var(--ui-font);color:var(--ui-ink)}
- html[data-tool=plan] .brand-edit{color:var(--ui-sub);font-size:12px}
+ html[data-xw-tool] :is(header.topbar,header.app-header,header.toolbar){height:56px!important;min-height:56px!important;padding:0 20px!important;box-sizing:border-box}
+ html[data-xw-tool] :is(.header-export,.header-preview-button,.export-button,header.toolbar .primary,#export,#export-quality,.heading-open,.top-actions>.button){height:35px!important;min-height:35px!important;padding-block:0!important}
+ html[data-xw-tool=collage] .app-shell{grid-template-rows:56px minmax(0,1fr) 26px}
+ html[data-xw-tool=pdf] .app-shell{grid-template-rows:56px minmax(0,1fr) 54px}
+ html[data-xw-tool=plan] .app-shell{grid-template-rows:56px minmax(0,1fr) 48px}
+ html[data-xw-tool=compress] .workspace{height:calc(100% - 56px)}
+ html[data-xw-tool=random] .workspace{height:calc(100dvh - 56px)}
+ html[data-xw-tool=plan] .brand::before{margin-right:12px;content:'彩平图';font:650 16px var(--ui-font);color:var(--ui-ink)}
+ html[data-xw-tool=plan] .brand-edit{color:var(--ui-sub);font-size:12px}
 }
 @media(max-width:600px){
- html[data-tool] .ui-title[data-label]::before{font-size:14px}
- html[data-tool=pdf] .topbar .ui-title,html[data-tool=watermark] .toolbar .ui-title{display:none!important}
- html[data-tool] :is(.quick-actions,.header-actions,.top-actions){gap:4px}
- html[data-tool=pdf] .layout-switch{grid-template-columns:repeat(5,minmax(0,1fr))}
- html[data-tool=pdf] .layout-switch button{font-size:12px;padding:4px 0}
- html[data-tool=pdf] .layout-switch svg{display:none}
+ html[data-xw-tool] .ui-title[data-label]::before{font-size:14px}
+ html[data-xw-tool=pdf] .topbar .ui-title,html[data-xw-tool=watermark] .toolbar .ui-title{display:none!important}
+ html[data-xw-tool] :is(.quick-actions,.header-actions,.top-actions){gap:4px}
+ html[data-xw-tool=pdf] .layout-switch{grid-template-columns:repeat(5,minmax(0,1fr))}
+ html[data-xw-tool=pdf] .layout-switch button{font-size:12px;padding:4px 0}
+ html[data-xw-tool=pdf] .layout-switch svg{display:none}
 }
-@media(min-width:1041px){html[data-tool=type] .workspace{height:calc(100dvh - 56px)}}
+@media(min-width:1041px){html[data-xw-tool=type] .workspace{height:calc(100dvh - 56px)}}
+@media(max-width:760px){html[data-xw-tool=plan] header.topbar .top-actions :is(.button,#export){font-size:0!important}}

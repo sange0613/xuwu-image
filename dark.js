@@ -16,11 +16,11 @@
   const doc=frame.contentDocument
   if(!doc?.body)return
   const root=doc.documentElement
-  root.dataset.tool=frame.id
+  root.dataset.xwTool=frame.id
   root.toggleAttribute('data-night',dark)
   if(!doc.getElementById('ui-common')){
    const link=doc.createElement('link')
-   link.id='ui-common';link.rel='stylesheet';link.href=new URL('./ui.css?v=1',location.href).href
+   link.id='ui-common';link.rel='stylesheet';link.href=new URL('./ui.css?v=2',location.href).href
    doc.head.append(link)
   }
   if(frame.id!=='plan' && !root.hasAttribute('data-title-ready')){
