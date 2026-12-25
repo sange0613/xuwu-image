@@ -15,6 +15,29 @@
  function theme(frame){
   const doc=frame.contentDocument
   if(!doc?.body)return
+  const root=doc.documentElement
+  root.dataset.tool=frame.id
+  root.toggleAttribute('data-night',dark)
+  if(!doc.getElementById('ui-common')){
+   const link=doc.createElement('link')
+   link.id='ui-common';link.rel='stylesheet';link.href=new URL('./ui.css?v=1',location.href).href
+   doc.head.append(link)
+  }
+  if(frame.id!=='plan' && !root.hasAttribute('data-title-ready')){
+   root.setAttribute('data-title-ready','')
+   const setTitle=()=>{
+    const title=doc.querySelector('header .brand,header .identity,header.topbar>h1')
+    if(!title)return false
+    title.classList.add('ui-title')
+    title.dataset.label=frame.title
+    title.setAttribute('aria-label',frame.title)
+    return true
+   }
+   if(!setTitle()){
+    const observer=new MutationObserver(()=>{if(setTitle())observer.disconnect()})
+    observer.observe(doc.body,{childList:true,subtree:true})
+   }
+  }
   if(frame.id==='random'){
    doc.documentElement.dataset.theme=dark?'dark':'light'
    const native=doc.querySelector('#theme-toggle')
@@ -74,7 +97,7 @@
     if(changes.length)rules.push(':is('+r.selectorText+'):where(:not('+exclude+',:is('+exclude+') *)){'+changes.join(';')+'}')
    }
   }
-  for(const css of doc.styleSheets){try{processRules(css.cssRules)}catch{}}
+  for(const css of doc.styleSheets){try{if(css.ownerNode?.id!=='ui-common')processRules(css.cssRules)}catch{}}
   sheet=doc.createElement('style')
   sheet.id='xw-dark'
   sheet.textContent=rules.join('\n')+`
