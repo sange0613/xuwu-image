@@ -46,7 +46,7 @@ function select(id,name,btn){
  let frame=document.getElementById(id)
  if(!frame){
  frame=document.createElement('iframe')
- frame.id=id;frame.title=name;frame.src='./apps/'+id+'/index.html'+(['pdf','watermark','compress'].includes(id)?'?v=quick1':'')
+ frame.id=id;frame.title=name;frame.src='./apps/'+id+'/index.html'+(id==='type'?'?v=smart1':['pdf','watermark','compress'].includes(id)?'?v=quick1':'')
  frame.allow='clipboard-read; clipboard-write; fullscreen'
  main.append(frame)
  }
