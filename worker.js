@@ -3,9 +3,15 @@ onmessage=async({data:{file,opt,preview,zip}})=>{
  try{
   if(zip){
    importScripts('fflate.js')
-   const entries=Object.create(null)
-   for(const f of zip) entries[f.name]=new Uint8Array(await f.arrayBuffer())
-   return postMessage({blob:new Blob([fflate.zipSync(entries,{level:0})],{type:'application/zip'})})
+   const chunks=[]
+   const archive=new fflate.Zip((error,bytes)=>{if(error)throw error;chunks.push(new Blob([bytes]))})
+   for(const file of zip){
+    const entry=new fflate.ZipPassThrough(file.name)
+    archive.add(entry)
+    entry.push(new Uint8Array(await file.arrayBuffer()),true)
+   }
+   archive.end()
+   return postMessage({blob:new Blob(chunks,{type:'application/zip'})})
   }
   image=await createImageBitmap(file)
   const scale=Math.min(1,(opt.edge||Infinity)/Math.max(image.width,image.height))

@@ -108,6 +108,23 @@
   notify('已保存 · '+category+' / '+name)
   if(blob.size<=limit)remember([new File([blob],name,{type:blob.type})])
  }
+ let pendingPDF=false
+ function fastPDF(d){
+  if(pendingPDF)return
+  const start=d.querySelector('.header-preview-button')
+  if(!start||start.disabled)return notify('请先添加图片')
+  pendingPDF=true
+  start.click()
+  const at=Date.now()
+  function cancel(){clearInterval(timer);pendingPDF=false;d.removeEventListener('pointerdown',cancel,true);d.removeEventListener('keydown',cancel,true)}
+  const timer=setInterval(()=>{
+   const action=d.querySelector('.pdf-output button.primary')
+   if(!d.querySelector('.preview-modal')||Date.now()-at>60000||d!==main.querySelector('iframe:not(.off)')?.contentDocument)return cancel()
+   if(action&&!action.disabled){cancel();action.click()}
+  },100)
+  d.addEventListener('pointerdown',cancel,true)
+  d.addEventListener('keydown',cancel,true)
+ }
  function shortcuts(doc){
   doc.addEventListener('keydown',e=>{
    if(!(e.ctrlKey||e.metaKey)||e.altKey||e.shiftKey||document.querySelector('dialog[open]'))return
@@ -117,7 +134,11 @@
    const key=e.key.toLowerCase()
    if(key==='s'){
     e.preventDefault();e.stopImmediatePropagation()
-    const action=d.querySelector(selectors[frame.id])||(frame.id==='pdf'&&d.querySelector('.header-preview-button'))
+    if(e.repeat||e.isComposing||pendingPDF)return
+    const modal=d.querySelector('dialog[open],.preview-modal,[role=dialog]:not([hidden])')
+    if(frame.id==='pdf'&&!modal&&!d.querySelector('.pdf-output'))return fastPDF(d)
+    const action=modal?modal.querySelector('.ratio-save,.pdf-output button.primary,.pdf-extract button.primary,.export-button'):d.querySelector(selectors[frame.id])
+    if(modal&&!action)return notify('请先完成当前操作')
     if(action&&!action.disabled)action.click();else notify('请先准备好导出内容')
    }
    if(key==='z'&&!e.target.closest?.('input,textarea,[contenteditable=true]')){
@@ -127,9 +148,12 @@
   },true)
   doc.addEventListener('paste',e=>{
    const batch=images(e.clipboardData?.files)
-   if(!batch.length||document.querySelector('dialog[open]'))return
+   if(!batch.length||document.querySelector('dialog[open]')||e.isComposing)return
+   const frame=main.querySelector('iframe:not(.off)')
+   if(!frame||frame.contentDocument?.querySelector('dialog[open],.preview-modal,[role=dialog]:not([hidden])'))return
+   if(e.clipboardData.getData('text/plain')&&e.target.closest?.('input,textarea,[contenteditable=true]'))return
    e.preventDefault();e.stopImmediatePropagation()
-   send(tools.findIndex(t=>t[0]===main.querySelector('iframe:not(.off)')?.id),batch)
+   send(tools.findIndex(t=>t[0]===frame.id),batch,true)
   },true)
  }
  shortcuts(document)
@@ -139,19 +163,21 @@
   if(!doc||linked.has(doc))return
   linked.add(doc);shortcuts(doc)
   doc.addEventListener('change',e=>{if(e.target.type==='file')remember(e.target.files)},true)
-  for(const event of ['drop','paste'])doc.addEventListener(event,e=>remember((e.dataTransfer||e.clipboardData)?.files),true)
+  for(const event of ['drop'])doc.addEventListener(event,e=>remember((e.dataTransfer||e.clipboardData)?.files),true)
  }
  document.addEventListener('load',e=>{if(e.target.tagName==='IFRAME')watch(e.target)},true)
  document.querySelectorAll('iframe').forEach(watch)
- async function send(index,files){
+ async function send(index,files,paste=false){
   const [id,name]=tools[index]
   if(!files.length)return notify('请选择图片')
-  nav.children[index].click()
+  if(!paste)nav.children[index].click()
   const frame=document.getElementById(id)
-  const selector=({type:'.background-image-upload input',random:'#upload',plan:'input[accept*="application/pdf"]'})[id]||'input[type=file]'
+  const selector=({type:'.background-image-upload input',random:paste?'#background-upload':'#upload',plan:'input[accept*="application/pdf"]'})[id]||'input[type=file]'
   for(let i=0;i<150;i++){
+   if(paste&&frame.classList.contains('off'))return
    const doc=frame.contentDocument,input=doc?.querySelector(selector)
    if(input&&!input.disabled&&(id!=='random'||doc.body.hasAttribute('data-ready'))){
+    if(paste&&id==='compress')files=files.map((f,i)=>new File([f],f.name||'截图-'+Date.now()+'-'+i+'.png',{type:f.type,lastModified:Date.now()+i}))
     if(!input.multiple&&files.length>1)return notify(name+' 每次只能接收一张图')
     watch(frame)
     const dt=new DataTransfer()

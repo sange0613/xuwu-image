@@ -46,7 +46,7 @@ function select(id,name,btn){
  let frame=document.getElementById(id)
  if(!frame){
  frame=document.createElement('iframe')
- frame.id=id;frame.title=name;frame.src='./apps/'+id+'/index.html'+(id==='type'?'?v=smart1':['pdf','watermark','compress'].includes(id)?'?v=quick1':'')
+ frame.id=id;frame.title=name;frame.src='./apps/'+id+'/index.html'+(id==='type'?'?v=ratios2':['pdf','watermark','compress'].includes(id)?'?v=quick1':'')
  frame.allow='clipboard-read; clipboard-write; fullscreen'
  main.append(frame)
  }
@@ -71,4 +71,4 @@ expand.onclick=()=>{
  expand.setAttribute('aria-label',expand.title)
  if(!hide)nav.querySelector('[aria-pressed=true]').scrollIntoView({inline:'nearest'})
 }
-</script><script src="./dark.js?v=ui2"></script><script defer src="./media.js?v=case1"></script><script defer src="./flow.js?v=drop1"></script><script defer src="./simple.js"></script></html>
+</script><script src="./dark.js?v=ui2"></script><script defer src="./media.js?v=keys2"></script><script defer src="./flow.js?v=drop1"></script><script defer src="./simple.js"></script></html>
